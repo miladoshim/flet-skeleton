@@ -1,0 +1,12 @@
+
+APP_VERSION = "0.1.0"
+
+DEFAULT_LANGUAGE = "fa"
+DEFAULT_LOCALE = "fa-IR"
+
+SUPPORTED_LANGUAGES = ["fa", "en"]
+
+DEFAULT_TIMEOUT = 30
+
+ACCESS_TOKEN_KEY = "access_token"
+REFRESH_TOKEN_KEY = "refresh_token"
