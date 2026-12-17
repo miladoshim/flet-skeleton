@@ -1,4 +1,3 @@
-
 import flet as ft
 
 from app.features.home.view import HomeView
@@ -14,14 +13,8 @@ def AppRouter():
                 component=MainLayout,
                 outlet=True,
                 children=[
-                    ft.Route(
-                        index=True,
-                        component=HomeView,
-                    ),
-                    ft.Route(
-                        path="settings",
-                        component=SettingsView,
-                    ),
+                    ft.Route(index=True, component=HomeView),
+                    ft.Route(path="settings", component=SettingsView),
                 ],
             ),
         ],

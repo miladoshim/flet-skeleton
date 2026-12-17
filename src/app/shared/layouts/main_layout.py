@@ -1,14 +1,28 @@
-
+import asyncio
 import flet as ft
-
-from app.core.theme import COLORS
 
 
 @ft.component
 def MainLayout():
     page = ft.context.page
+    view_path = ft.use_view_path()
 
-    selected_index = 1 if page.route.endswith("/settings") else 0
+    current_route = ft.use_route_location()
+    previous_route, set_previous_route = ft.use_state(current_route)
+
+    route_changed = previous_route != current_route
+    direction = 1 if current_route.endswith("/settings") else -1
+    content_offset = (
+        ft.Offset(direction * 0.20, 0) if route_changed else ft.Offset(0, 0)
+    )
+
+    async def reset_route():
+        await asyncio.sleep(0.05)
+        set_previous_route(current_route)
+
+    ft.use_effect(lambda: reset_route(), [current_route])
+
+    selected_index = 1 if current_route.endswith("/settings") else 0
 
     async def open_drawer(e):
         await page.show_drawer()
@@ -43,7 +57,6 @@ def MainLayout():
     navigation_bar = ft.NavigationBar(
         selected_index=selected_index,
         on_change=on_navigation_change,
-        bgcolor=COLORS["surface"],
         destinations=[
             ft.NavigationBarDestination(
                 icon=ft.Icons.HOME_OUTLINED,
@@ -59,23 +72,19 @@ def MainLayout():
     )
 
     return ft.View(
-        route="/",
+        route=view_path,
         can_pop=False,
         appbar=ft.AppBar(
             title=ft.Text("Flet Skeleton"),
-            leading=ft.IconButton(
-                icon=ft.Icons.MENU,
-                on_click=open_drawer,
-            ),
-            bgcolor=COLORS["surface"],
+            leading=ft.IconButton(icon=ft.Icons.MENU, on_click=open_drawer),
         ),
         drawer=drawer,
         navigation_bar=navigation_bar,
-        bgcolor=COLORS["background"],
-        padding=20,
+        padding=0,
         controls=[
             ft.Container(
                 content=ft.use_route_outlet(),
+                padding=20,
                 expand=True,
             ),
         ],

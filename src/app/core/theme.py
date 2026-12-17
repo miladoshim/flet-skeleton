@@ -1,6 +1,4 @@
-
 import flet as ft
-
 
 COLORS = {
     "primary": "#11243B",
@@ -24,12 +22,20 @@ def create_theme() -> ft.Theme:
         ),
         font_family="Vazirmatn",
         use_material3=True,
+        page_transitions=ft.PageTransitionsTheme(
+            windows=ft.PageTransitionTheme.CUPERTINO,
+            linux=ft.PageTransitionTheme.CUPERTINO,
+            macos=ft.PageTransitionTheme.CUPERTINO,
+        ),
     )
 
 
 def create_dark_theme() -> ft.Theme:
     return ft.Theme(
-        color_scheme_seed=COLORS["secondary"],
+        color_scheme=ft.ColorScheme(
+            primary=COLORS["secondary"],
+            surface="#121212",
+        ),
         font_family="Vazirmatn",
         use_material3=True,
     )
